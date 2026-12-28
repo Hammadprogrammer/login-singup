@@ -25,6 +25,28 @@ export interface AuthUser {
   id: number;
   email: string;
   role: "USER" | "ADMIN";
+  /** How this session signed in. Admin access requires "google". */
+  via?: "google" | "password";
+}
+
+/**
+ * Single-admin model: exactly ONE account can ever be admin — the Gmail
+ * address in ADMIN_EMAIL — and only when it signed in with Google.
+ * Any other account is a plain customer, whatever its database row says.
+ */
+export function getAdminEmail(): string | null {
+  const e = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  return e ? e : null;
+}
+
+export function isAdminEmail(email?: string | null): boolean {
+  const admin = getAdminEmail();
+  return !!admin && !!email && email.trim().toLowerCase() === admin;
+}
+
+/** True only for the one admin Gmail with a Google-issued session. */
+export function isAdminSession(user: AuthUser | null | undefined): boolean {
+  return !!user && user.role === "ADMIN" && user.via === "google" && isAdminEmail(user.email);
 }
 
 export function generateToken(payload: AuthUser) {
@@ -66,13 +88,11 @@ export async function getAuthUser(): Promise<AuthUser | null> {
 /** Returns the user only if they are an ADMIN, otherwise null. */
 export async function getAdminUser(): Promise<AuthUser | null> {
   const user = await getAuthUser();
-  if (!user || user.role !== "ADMIN") return null;
-  return user;
+  return isAdminSession(user) ? user : null;
 }
 
 export function isAdminRequest(req: NextRequest): boolean {
-  const user = getUserFromRequest(req);
-  return user?.role === "ADMIN";
+  return isAdminSession(getUserFromRequest(req));
 }
 
 export const UNAUTHORIZED = () =>
@@ -88,5 +108,5 @@ export function requireUser(req: NextRequest): AuthUser | null {
 /** Verified ADMIN from the request cookie, or null. */
 export function requireAdmin(req: NextRequest): AuthUser | null {
   const user = getUserFromRequest(req);
-  return user?.role === "ADMIN" ? user : null;
+  return isAdminSession(user) ? user : null;
 }

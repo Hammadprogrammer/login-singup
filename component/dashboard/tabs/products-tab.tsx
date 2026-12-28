@@ -94,7 +94,7 @@ export default function ProductsTab() {
     <div className="space-y-6">
       <PageHeader
         title="Inventory"
-        subtitle="Shirts, trousers and shoes — prices, stock and visibility."
+        subtitle="Shirts, T-shirts, pants, trousers and shoes — prices, stock and visibility."
         action={<button onClick={() => setEditing({ ...EMPTY_FORM })} className="btn-ink py-2.5 px-5 text-[10px]"><Plus size={14} /> Add product</button>}
       />
 

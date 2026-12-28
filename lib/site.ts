@@ -8,7 +8,7 @@ export const SITE = {
   name: "MONARCH",
   tagline: "Menswear, considered.",
   description:
-    "Premium men's shirts, trousers and shoes. Tailored fits, honest fabrics, delivered to your door.",
+    "Men's shirts, T-shirts, pants, trousers and shoes — plus made-to-measure tailoring. Honest fabrics, delivered to your door.",
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@monarch.store",
   phone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || "+92 300 0000000",
   address: "Studio 4, Gulberg III, Lahore, Pakistan",
@@ -31,7 +31,7 @@ export const CLOUDINARY_FOLDERS = {
   kyc: (userId: number) => `${CLOUDINARY_ROOT}/kyc/user_${userId}`,
 };
 
-export type CategorySlug = "shirts" | "trousers" | "shoes";
+export type CategorySlug = "shirts" | "t-shirts" | "pants" | "trousers" | "shoes";
 
 export interface CategoryDef {
   slug: CategorySlug;
@@ -48,17 +48,35 @@ export const CATEGORIES: CategoryDef[] = [
     slug: "shirts",
     name: "Shirts",
     title: "Shirts",
-    blurb: "Crisp formals, relaxed linens and weekend oxfords — cut to sit clean on the shoulder.",
-    subCategories: ["Formal", "Casual", "Linen", "Oxford", "Polo"],
-    sizes: ["S", "M", "L", "XL", "XXL"],
+    blurb: "Dress shirts, casual button-downs, linens and oxfords — cut to sit clean on the shoulder.",
+    subCategories: ["Formal", "Casual", "Linen", "Oxford", "Check", "Denim"],
+    sizes: ["S", "M", "L", "XL", "XXL", "3XL"],
     sizeLabel: "Size",
+  },
+  {
+    slug: "t-shirts",
+    name: "T-Shirts",
+    title: "T-Shirts & Polos",
+    blurb: "Heavyweight crew necks, polos and henleys in soft combed cotton — everyday essentials.",
+    subCategories: ["Crew Neck", "V-Neck", "Polo", "Henley", "Graphic", "Oversized"],
+    sizes: ["S", "M", "L", "XL", "XXL", "3XL"],
+    sizeLabel: "Size",
+  },
+  {
+    slug: "pants",
+    name: "Pants",
+    title: "Pants & Jeans",
+    blurb: "Denim, cargos and joggers with a comfortable rise and a modern tapered leg.",
+    subCategories: ["Jeans", "Cargo", "Joggers", "Shorts"],
+    sizes: ["28", "30", "32", "34", "36", "38", "40"],
+    sizeLabel: "Waist",
   },
   {
     slug: "trousers",
     name: "Trousers",
     title: "Trousers",
-    blurb: "Chinos, dress trousers and denim with a tapered leg and a comfortable rise.",
-    subCategories: ["Chinos", "Dress Trousers", "Denim", "Cargo", "Joggers"],
+    blurb: "Dress trousers and chinos, pressed and tailored for the office, weddings and weekends.",
+    subCategories: ["Dress Trousers", "Chinos", "Pleated", "Suit Trousers"],
     sizes: ["28", "30", "32", "34", "36", "38", "40"],
     sizeLabel: "Waist",
   },
@@ -66,7 +84,7 @@ export const CATEGORIES: CategoryDef[] = [
     slug: "shoes",
     name: "Shoes",
     title: "Shoes",
-    blurb: "Hand-finished leather oxfords, loafers, boots and minimal sneakers.",
+    blurb: "Hand-finished leather oxfords, loafers, boots and minimal sneakers to finish the look.",
     subCategories: ["Oxford", "Loafers", "Boots", "Sneakers", "Sandals"],
     sizes: ["39", "40", "41", "42", "43", "44", "45", "46"],
     sizeLabel: "EU Size",
@@ -135,4 +153,50 @@ export type PaymentMethod = (typeof PAYMENT_METHODS)[number]["value"];
 
 export function paymentLabel(value: string) {
   return PAYMENT_METHODS.find((p) => p.value === value)?.label ?? value;
+}
+
+/* ------------------------------------------------------------------
+   Darzi / made-to-measure tailoring. Shared by /tailoring and
+   POST /api/tailoring so the form and validation never drift.
+   ------------------------------------------------------------------ */
+export interface MeasurementField {
+  key: string;
+  label: string;
+  hint: string;
+}
+
+const SHIRT_MEASUREMENTS: MeasurementField[] = [
+  { key: "neck", label: "Collar / Neck", hint: "Around the base of the neck, one finger loose" },
+  { key: "chest", label: "Chest", hint: "Fullest part of the chest, under the arms" },
+  { key: "waist", label: "Stomach / Waist", hint: "Around the navel" },
+  { key: "shoulder", label: "Shoulder", hint: "Shoulder point to shoulder point across the back" },
+  { key: "sleeve", label: "Sleeve length", hint: "Shoulder point to wrist bone" },
+  { key: "length", label: "Shirt length", hint: "Base of collar at the back to where it should end" },
+];
+
+const TROUSER_MEASUREMENTS: MeasurementField[] = [
+  { key: "waist", label: "Waist", hint: "Where you normally wear your trousers" },
+  { key: "hip", label: "Hip / Seat", hint: "Fullest part of the seat" },
+  { key: "thigh", label: "Thigh", hint: "Fullest part of the upper thigh" },
+  { key: "inseam", label: "Inseam", hint: "Crotch to the bottom of the ankle" },
+  { key: "length", label: "Outseam / Length", hint: "Waistband to the floor along the side" },
+  { key: "bottom", label: "Bottom opening", hint: "Width you want at the ankle" },
+];
+
+export const TAILORING_GARMENTS = [
+  { value: "shirt", label: "Shirt", turnaround: "5–7 days", measurements: SHIRT_MEASUREMENTS, blurb: "Formal or casual, any collar and cuff." },
+  { value: "trouser", label: "Trouser", turnaround: "5–7 days", measurements: TROUSER_MEASUREMENTS, blurb: "Dress trousers and chinos, flat or pleated." },
+  { value: "pant", label: "Pant", turnaround: "5–7 days", measurements: TROUSER_MEASUREMENTS, blurb: "Casual pants and cargos to your fit." },
+  { value: "suit", label: "Shirt + Trouser set", turnaround: "7–10 days", measurements: [...SHIRT_MEASUREMENTS, ...TROUSER_MEASUREMENTS.map((m) => ({ ...m, key: `t_${m.key}`, label: `Trouser ${m.label.toLowerCase()}` }))], blurb: "A matching set, measured once." },
+] as const;
+export type TailoringGarment = (typeof TAILORING_GARMENTS)[number]["value"];
+
+export const TAILORING_FITS = ["Slim", "Regular", "Relaxed"] as const;
+export const TAILORING_FABRIC = [
+  { value: "own", label: "I'll provide my own fabric" },
+  { value: "store", label: "Use your fabric (we'll suggest options)" },
+] as const;
+
+export function getTailoringGarment(value: string) {
+  return TAILORING_GARMENTS.find((g) => g.value === value);
 }

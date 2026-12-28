@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
-import { generateToken, authCookieOptions } from "@/lib/auth";
+import { generateToken, authCookieOptions, isAdminEmail } from "@/lib/auth";
 import { enforceRateLimit, LIMITS } from "@/lib/rate-limit";
 import { cleanText, normalizeEmail, isEmail, isStrongEnoughPassword, isHoneypotTripped } from "@/lib/validate";
 
@@ -32,6 +32,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Password must be between 8 and 128 characters" }, { status: 400 });
     }
 
+    if (isAdminEmail(email)) {
+      return NextResponse.json({ error: "This email is reserved. Please use another address." }, { status: 409 });
+    }
+
     const existingUser = await prisma.user.findUnique({ where: { email } });
     if (existingUser) {
       return NextResponse.json({ error: "An account with this email already exists" }, { status: 409 });
@@ -44,7 +48,7 @@ export async function POST(req: NextRequest) {
       data: { email, password: hashedPassword, name: `${firstName} ${lastName}`, role: "USER" },
     });
 
-    const token = generateToken({ id: user.id, email: user.email, role: "USER" });
+    const token = generateToken({ id: user.id, email: user.email, role: "USER", via: "password" });
     const res = NextResponse.json({
       message: "User created successfully",
       user: { id: user.id, email: user.email, name: user.name },

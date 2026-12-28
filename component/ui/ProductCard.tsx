@@ -24,7 +24,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
 
   return (
     <Link href={`/product/${product.id}`} className="group block">
-      <div className="relative aspect-[3/4] overflow-hidden bg-bone-2 zoom-media">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-bone-2 zoom-media">
         {primary ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -47,9 +47,9 @@ export default function ProductCard({ product, priority = false }: { product: Pr
         )}
 
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-          {soldOut && <span className="bg-ink text-bone eyebrow text-[9px] px-2.5 py-1">Sold out</span>}
-          {!soldOut && isNew && <span className="bg-bone text-ink eyebrow text-[9px] px-2.5 py-1">New</span>}
-          {low && <span className="bg-oxblood text-bone eyebrow text-[9px] px-2.5 py-1">Only {product.stock} left</span>}
+          {soldOut && <span className="bg-ink text-bone eyebrow text-[9px] px-2.5 py-1 rounded-full">Sold out</span>}
+          {!soldOut && isNew && <span className="bg-bone text-ink eyebrow text-[9px] px-2.5 py-1 rounded-full shadow-sm">New</span>}
+          {low && <span className="bg-oxblood text-bone eyebrow text-[9px] px-2.5 py-1 rounded-full">Only {product.stock} left</span>}
         </div>
 
         <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]">
@@ -63,7 +63,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
         <p className="eyebrow text-[9px] text-stone">{product.brands[0] || product.subCategories[0] || product.categories[0]}</p>
         <h3 className="text-sm font-medium text-ink leading-snug group-hover:text-brass transition-colors">{product.name}</h3>
         <div className="flex items-center justify-between">
-          <p className="text-sm text-ink-3">{formatPrice(product.price)}</p>
+          <p className="text-sm font-semibold text-ink">{formatPrice(product.price)}</p>
           {product.sizes.length > 0 && (
             <p className="text-[10px] text-stone tracking-wider hidden sm:block">{product.sizes.slice(0, 5).join(" · ")}</p>
           )}
@@ -76,7 +76,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
 export function ProductCardSkeleton() {
   return (
     <div>
-      <div className="aspect-[3/4] skeleton" />
+      <div className="aspect-[3/4] rounded-lg skeleton" />
       <div className="pt-4 space-y-2">
         <div className="h-2 w-16 skeleton" />
         <div className="h-3 w-3/4 skeleton" />

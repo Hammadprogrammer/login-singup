@@ -29,7 +29,7 @@ export default function AboutPage() {
           <p className="eyebrow text-brass-2 mb-4 animate-fade-up">About {SITE.name}</p>
           <h1 className="display text-5xl lg:text-7xl max-w-3xl animate-fade-up delay-100">A smaller wardrobe, made to a higher standard.</h1>
           <p className="mt-6 max-w-xl text-bone/70 leading-relaxed animate-fade-up delay-200">
-            We started with a simple frustration: good men&apos;s basics were either overpriced or under-made. {SITE.name} exists to close that gap with three things — shirts, trousers and shoes — done properly.
+            We started with a simple frustration: good men&apos;s basics were either overpriced or under-made. {SITE.name} exists to close that gap with the essentials — shirts, T-shirts, pants, trousers and shoes — done properly, plus a made-to-measure darzi service for anyone who wants a perfect fit.
           </p>
         </div>
       </section>

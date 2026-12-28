@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
-import { requireAdmin, FORBIDDEN } from "@/lib/auth";
+import { requireAdmin, isAdminEmail, FORBIDDEN } from "@/lib/auth";
 import { cleanText, normalizeEmail, isEmail, isStrongEnoughPassword } from "@/lib/validate";
 
 /**
  * POST /api/dashboard/create-user — admin-only.
- * Body: { name, email, password, role?: "USER" | "ADMIN" }
+ * Body: { name, email, password } — always creates a customer (USER).
+ * There is exactly one admin (ADMIN_EMAIL via Google); it cannot be created here.
  */
 export async function POST(req: NextRequest) {
   if (!requireAdmin(req)) return FORBIDDEN();
@@ -15,12 +16,14 @@ export async function POST(req: NextRequest) {
   const email = normalizeEmail(body.email);
   const name = cleanText(body.name, 100);
   const password = body.password;
-  const role = body.role === "ADMIN" ? "ADMIN" : "USER";
+  const role = "USER";
 
   if (!isEmail(email)) return NextResponse.json({ error: "A valid email is required" }, { status: 400 });
   if (!isStrongEnoughPassword(password)) {
     return NextResponse.json({ error: "Password must be between 8 and 128 characters" }, { status: 400 });
   }
+
+  if (isAdminEmail(email)) return NextResponse.json({ error: "This email is reserved for the admin" }, { status: 409 });
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) return NextResponse.json({ error: "A user with this email already exists" }, { status: 409 });

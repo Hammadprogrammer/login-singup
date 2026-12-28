@@ -79,6 +79,8 @@ body {
 
 /* ---------- Typographic helpers ---------- */
 .font-serif { font-family: var(--font-serif); }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 .eyebrow {
   font-size: 0.6875rem;
   letter-spacing: 0.3em;
@@ -94,28 +96,28 @@ body {
 
 /* ---------- Buttons ---------- */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.25em] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
 }
 @utility btn-ink { @apply btn bg-ink text-bone hover:bg-ink-2 hover:shadow-[0_12px_30px_-10px_rgba(21,23,28,0.6)]; }
 @utility btn-bone { @apply btn bg-bone text-ink hover:bg-white; }
 @utility btn-outline { @apply btn border border-ink text-ink hover:bg-ink hover:text-bone; }
 @utility btn-outline-bone { @apply btn border border-bone/70 text-bone hover:bg-bone hover:text-ink; }
 @utility btn-brass { @apply btn bg-brass text-ink hover:bg-brass-2; }
-@utility btn-ghost { @apply btn text-ink hover:text-brass px-0; }
+@utility btn-ghost { @apply btn text-ink hover:text-brass px-0 rounded-none; }
 
 /* ---------- Form fields ---------- */
 @utility field {
   @apply w-full bg-transparent border-b border-ink/30 py-3 text-sm text-ink placeholder:text-stone focus:outline-none focus:border-ink transition-colors;
 }
 @utility field-box {
-  @apply w-full bg-white border border-bone-3 px-4 py-3 text-sm text-ink placeholder:text-stone focus:outline-none focus:border-ink transition-colors;
+  @apply w-full rounded-md bg-white border border-bone-3 px-4 py-3 text-sm text-ink placeholder:text-stone focus:outline-none focus:border-ink focus:ring-4 focus:ring-ink/5 transition-all;
 }
 @utility label {
   @apply block text-[11px] uppercase tracking-[0.2em] text-ink-3 mb-1.5 font-medium;
 }
 
 /* ---------- Surfaces ---------- */
-@utility card { @apply bg-white border border-bone-3; }
+@utility card { @apply bg-white border border-bone-3/80 rounded-xl shadow-[0_1px_2px_rgba(21,23,28,0.04)]; }
 @utility divider { @apply h-px w-full bg-bone-3; }
 .brass-rule {
   width: 48px; height: 1px; background: var(--brass);

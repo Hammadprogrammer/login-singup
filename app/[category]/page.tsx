@@ -23,5 +23,5 @@ export default async function CategoryPage({ params }: Params) {
   const def = getCategory(category);
   if (!def) notFound();
   const row = await prisma.category.findFirst({ where: { link: `/${def.slug}`, isActive: true } }).catch(() => null);
-  return <CollectionPage category={def} image={row?.image ?? null} />;
+  return <CollectionPage category={def} image={row?.image || `/images/mens/${def.slug}.jpg`} />;
 }

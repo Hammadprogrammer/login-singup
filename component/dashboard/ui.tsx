@@ -16,10 +16,12 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
 
 export function StatCard({ label, value, hint, accent = "bg-ink" }: { label: string; value: React.ReactNode; hint?: string; accent?: string }) {
   return (
-    <div className="card p-5 relative overflow-hidden">
-      <span className={`absolute left-0 top-0 h-full w-1 ${accent}`} />
-      <p className="eyebrow text-[10px] text-stone">{label}</p>
-      <p className="font-serif text-3xl mt-2 leading-none">{value}</p>
+    <div className="card p-5 relative overflow-hidden hover:shadow-md transition-shadow">
+      <div className="flex items-center gap-2">
+        <span className={`h-2 w-2 rounded-full ${accent}`} />
+        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-stone">{label}</p>
+      </div>
+      <p className="text-3xl font-semibold tracking-tight mt-3 leading-none tabular-nums">{value}</p>
       {hint && <p className="text-xs text-stone mt-2">{hint}</p>}
     </div>
   );
@@ -47,10 +49,10 @@ export function Modal({ title, onClose, children, wide = false }: { title: strin
   return (
     <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-6">
       <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm animate-fade-in" onClick={onClose} />
-      <div className={`relative w-full ${wide ? "max-w-5xl" : "max-w-2xl"} max-h-[92vh] overflow-y-auto bg-bone shadow-2xl animate-fade-up`}>
+      <div className={`relative w-full ${wide ? "max-w-5xl" : "max-w-2xl"} max-h-[92vh] overflow-y-auto bg-bone shadow-2xl animate-fade-up sm:rounded-2xl`}>
         <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-bone border-b border-bone-3">
           <h2 className="display text-2xl">{title}</h2>
-          <button onClick={onClose} aria-label="Close" className="p-2 hover:bg-bone-2"><X size={18} /></button>
+          <button onClick={onClose} aria-label="Close" className="p-2 rounded-md hover:bg-bone-2"><X size={18} /></button>
         </div>
         <div className="p-6">{children}</div>
       </div>

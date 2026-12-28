@@ -51,11 +51,13 @@ async function main() {
 
   const cats = [
     { slug: "shirts", name: "Shirts", file: "shirts.jpg" },
+    { slug: "t-shirts", name: "T-Shirts", file: "t-shirts.jpg" },
+    { slug: "pants", name: "Pants", file: "pants.jpg" },
     { slug: "trousers", name: "Trousers", file: "trousers.jpg" },
     { slug: "shoes", name: "Shoes", file: "shoes.jpg" },
   ];
   const catUrls = await Promise.all(cats.map((c) => upload(c.file, "categories", c.slug)));
-  console.log("  ✓ category tiles (3)");
+  console.log(`  ✓ category tiles (${cats.length})`);
 
   // Replace legacy CMS rows (ladies-wear placeholders) with the men's content.
   await prisma.homeSlider.deleteMany();

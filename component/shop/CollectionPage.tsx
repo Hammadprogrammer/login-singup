@@ -5,6 +5,7 @@ import { SlidersHorizontal, X } from "lucide-react";
 import type { CategoryDef } from "@/lib/site";
 import ProductCard, { ProductCardSkeleton, type ProductSummary } from "@/component/ui/ProductCard";
 import Reveal from "@/component/ui/Reveal";
+import SafeImg from "@/component/ui/SafeImg";
 
 type Sort = "new" | "price_asc" | "price_desc";
 
@@ -55,8 +56,7 @@ export default function CollectionPage({ category, image, query }: { category?: 
       <section className="relative overflow-hidden bg-ink text-bone">
         {category && image && (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+            <SafeImg src={image} fallback={`/images/mens/${category.slug}.jpg`} className="absolute inset-0 h-full w-full object-cover opacity-40" />
             <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/20" />
           </>
         )}
@@ -145,7 +145,11 @@ export default function CollectionPage({ category, image, query }: { category?: 
               <div className="card p-16 text-center">
                 <p className="font-serif text-2xl mb-2">Nothing here yet.</p>
                 <p className="text-sm text-stone mb-6">{activeCount > 0 ? "Try removing a filter." : "New pieces are added regularly — check back soon."}</p>
-                {activeCount > 0 && <button onClick={clear} className="btn-outline">Clear filters</button>}
+                {activeCount > 0 ? (
+                  <button onClick={clear} className="btn-outline">Clear filters</button>
+                ) : (
+                  <a href="/tailoring" className="btn-ink">Get it stitched to measure</a>
+                )}
               </div>
             ) : (
               <div className="grid grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-10 lg:gap-x-6">

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { generateToken, authCookieOptions } from "@/lib/auth";
+import { generateToken, authCookieOptions, isAdminEmail } from "@/lib/auth";
 import { normalizeEmail, isEmail, cleanText } from "@/lib/validate";
 
 export async function GET(req: NextRequest) {
@@ -49,8 +49,19 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    const role = user.role === "ADMIN" ? "ADMIN" : "USER";
-    const token = generateToken({ id: user.id, email: user.email, role });
+    // Only the ADMIN_EMAIL Gmail becomes admin; every other account is a customer.
+    const role = isAdminEmail(email) ? "ADMIN" : "USER";
+    if (role === "ADMIN") {
+      // Keep the DB in step with the single-admin rule: this account is ADMIN,
+      // any leftover admin rows from before are demoted to USER.
+      await prisma.$transaction([
+        prisma.user.update({ where: { id: user.id }, data: { role: "ADMIN" } }),
+        prisma.user.updateMany({ where: { role: { in: ["ADMIN", "SUBADMIN"] }, NOT: { id: user.id } }, data: { role: "USER" } }),
+      ]);
+    } else if (user.role !== "USER") {
+      await prisma.user.update({ where: { id: user.id }, data: { role: "USER" } });
+    }
+    const token = generateToken({ id: user.id, email: user.email, role, via: "google" });
 
     const response = NextResponse.redirect(new URL(role === "ADMIN" ? "/dashboard" : "/", baseUrl));
     response.cookies.set("token", token, authCookieOptions);

@@ -1,52 +1,39 @@
 /**
- * One-time / idempotent admin bootstrap script.
+ * Idempotent admin setup for the single-admin model.
  *
- * Reads ADMIN_EMAIL and ADMIN_PASSWORD from the environment and creates
- * (or upgrades) a real User row with role = "ADMIN" and a securely hashed
- * password. After this, the admin logs in through the normal login flow —
- * credentials are NEVER checked directly against .env anymore.
+ * The store has exactly ONE admin: the Gmail address in ADMIN_EMAIL, and that
+ * account can only open the admin panel by signing in with Google. This script
+ * marks that row as ADMIN (creating it if needed) and demotes any other admin
+ * rows to USER. No password is set — admin sign-in is Google-only.
  *
  * Run with:  npm run create-admin
  */
 import { PrismaClient } from "@prisma/client";
-import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const email = process.env.ADMIN_EMAIL;
-  const password = process.env.ADMIN_PASSWORD;
-
-  if (!email || !password) {
-    throw new Error(
-      "ADMIN_EMAIL and ADMIN_PASSWORD must be set in the environment to bootstrap an admin."
-    );
-  }
-
-  if (password.length < 8) {
-    throw new Error("ADMIN_PASSWORD must be at least 8 characters long.");
-  }
-
-  const hashed = await bcrypt.hash(password, 12);
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  if (!email) throw new Error("ADMIN_EMAIL must be set to the admin's Gmail address.");
 
   const admin = await prisma.user.upsert({
     where: { email },
-    update: { role: "ADMIN", password: hashed, provider: "credentials" },
-    create: {
-      email,
-      password: hashed,
-      name: "Administrator",
-      role: "ADMIN",
-      provider: "credentials",
-    },
+    update: { role: "ADMIN" },
+    create: { email, name: "Administrator", role: "ADMIN", provider: "google" },
   });
 
-  console.log(`✅ Admin ready: ${admin.email} (id=${admin.id}, role=${admin.role})`);
+  const demoted = await prisma.user.updateMany({
+    where: { role: { in: ["ADMIN", "SUBADMIN"] }, NOT: { id: admin.id } },
+    data: { role: "USER" },
+  });
+
+  console.log(`✅ Admin ready: ${admin.email} (id=${admin.id}). Sign in with Google to open /dashboard.`);
+  if (demoted.count) console.log(`   Demoted ${demoted.count} other admin account(s) to USER.`);
 }
 
 main()
   .catch((err) => {
-    console.error("❌ Failed to create admin:", err.message);
+    console.error("❌ Failed to set up admin:", err.message);
     process.exit(1);
   })
   .finally(async () => {

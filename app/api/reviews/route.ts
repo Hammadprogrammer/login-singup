@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
-import { requireUser, requireAdmin, UNAUTHORIZED, FORBIDDEN } from "@/lib/auth";
+import { requireUser, requireAdmin, isAdminSession, UNAUTHORIZED, FORBIDDEN } from "@/lib/auth";
 import { enforceRateLimit, LIMITS } from "@/lib/rate-limit";
 import { cleanString, cleanText, clampInt, isUuid, toInt } from "@/lib/validate";
 
@@ -103,7 +103,7 @@ export async function DELETE(req: NextRequest) {
 
   const review = await prisma.review.findUnique({ where: { id } });
   if (!review) return NextResponse.json({ error: "Not found" }, { status: 404 });
-  if (review.userId !== user.id && user.role !== "ADMIN") return FORBIDDEN();
+  if (review.userId !== user.id && !isAdminSession(user)) return FORBIDDEN();
 
   await prisma.review.delete({ where: { id } });
   return NextResponse.json({ success: true });

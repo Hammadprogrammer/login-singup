@@ -6,6 +6,7 @@ import { loadHome, type HomeContent } from "@/lib/home";
 import Hero from "@/component/home/Hero";
 import Reveal from "@/component/ui/Reveal";
 import ProductCard from "@/component/ui/ProductCard";
+import SafeImg from "@/component/ui/SafeImg";
 
 export const dynamic = "force-dynamic";
 
@@ -26,19 +27,25 @@ export default async function HomePage() {
   const { hero, categories, editorial, lookbook, featured, reviews, reviewAgg } = await getHomeData();
 
   return (
-    <div className="-mt-16 lg:-mt-[144px]">
+    <div className="-mt-16 lg:-mt-[104px]">
       <Hero images={hero} />
 
       {/* Promise strip */}
-      <section className="border-b border-bone-3 bg-bone-2/60">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-10 py-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-[11px] uppercase tracking-[0.2em] text-ink-3">
+      <section className="border-b border-bone-3 bg-white">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-10 grid grid-cols-2 lg:grid-cols-4 divide-x divide-bone-3">
           {[
-            { icon: Truck, t: `Free shipping over $${SITE.freeShippingOver}` },
-            { icon: RotateCcw, t: "14-day easy returns" },
-            { icon: ShieldCheck, t: "Secure checkout" },
-            { icon: Scissors, t: "Tailored fits" },
-          ].map(({ icon: Icon, t }) => (
-            <div key={t} className="flex items-center gap-3"><Icon size={16} className="text-brass shrink-0" /><span>{t}</span></div>
+            { icon: Truck, t: "Free shipping", d: `On orders over $${SITE.freeShippingOver}` },
+            { icon: RotateCcw, t: "Easy returns", d: "14 days, no questions asked" },
+            { icon: ShieldCheck, t: "Secure checkout", d: "COD & bank transfer" },
+            { icon: Scissors, t: "Custom stitching", d: "Made to your measurements" },
+          ].map(({ icon: Icon, t, d }) => (
+            <div key={t} className="flex items-center gap-4 px-4 lg:px-8 py-6 first:pl-0">
+              <span className="h-11 w-11 shrink-0 rounded-full bg-bone flex items-center justify-center"><Icon size={18} className="text-brass" /></span>
+              <div>
+                <p className="text-sm font-semibold text-ink">{t}</p>
+                <p className="text-xs text-stone mt-0.5">{d}</p>
+              </div>
+            </div>
           ))}
         </div>
       </section>
@@ -51,20 +58,17 @@ export default async function HomePage() {
             <h2 className="display text-4xl lg:text-5xl">The essentials, done properly.</h2>
           </div>
         </Reveal>
-        <div className="grid md:grid-cols-3 gap-4 lg:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 lg:gap-5">
           {categories.map((c, idx) => (
-            <Reveal key={c.slug} delay={idx * 120}>
-              <Link href={`/${c.slug}`} className="group relative block aspect-[4/5] overflow-hidden bg-ink zoom-media">
-                {c.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={c.image} alt={c.name} className="absolute inset-0 h-full w-full object-cover opacity-90 group-hover:opacity-100" />
-                )}
+            <Reveal key={c.slug} delay={idx * 90} className={idx === 0 ? "col-span-2 lg:col-span-1" : ""}>
+              <Link href={`/${c.slug}`} className={`group relative block overflow-hidden rounded-xl bg-ink zoom-media ${idx === 0 ? "aspect-[16/10] lg:aspect-[3/4.4]" : "aspect-[3/4] lg:aspect-[3/4.4]"}`}>
+                <SafeImg src={c.image || `/images/mens/${c.slug}.jpg`} fallback={`/images/mens/${c.slug}.jpg`} alt={c.name} className="absolute inset-0 h-full w-full object-cover opacity-90 group-hover:opacity-100" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-7 text-bone">
+                <div className="absolute inset-x-0 bottom-0 p-5 lg:p-6 text-bone">
                   <p className="eyebrow text-brass-2 mb-2">0{idx + 1}</p>
-                  <h3 className="display text-4xl mb-2">{c.name}</h3>
-                  <p className="text-sm text-bone/70 max-w-xs leading-relaxed">{c.blurb}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 eyebrow text-[10px] text-bone group-hover:text-brass-2 transition-colors">
+                  <h3 className="display text-3xl lg:text-4xl mb-1">{c.name}</h3>
+                  <p className="hidden xl:block text-xs text-bone/70 leading-relaxed line-clamp-2">{c.blurb}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 eyebrow text-[10px] text-bone group-hover:text-brass-2 transition-colors">
                     Explore <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </span>
                 </div>
@@ -100,27 +104,26 @@ export default async function HomePage() {
         )}
       </section>
 
-      {/* Editorial split */}
+      {/* Tailoring (darzi) split */}
       <section className="mt-24 lg:mt-32 bg-ink text-bone">
         <div className="mx-auto max-w-[1440px] grid lg:grid-cols-2">
           <Reveal className="relative aspect-[4/5] lg:aspect-auto lg:min-h-[640px] overflow-hidden bg-ink-2">
-            {editorial && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={editorial} alt="Menswear editorial" className="absolute inset-0 h-full w-full object-cover" />
-            )}
+            <SafeImg src={editorial || "/images/mens/hero-2.jpg"} fallback="/images/mens/hero-2.jpg" alt="Made-to-measure tailoring" className="absolute inset-0 h-full w-full object-cover object-top" />
           </Reveal>
           <Reveal delay={150} className="flex flex-col justify-center px-8 py-16 lg:px-20">
-            <p className="eyebrow text-brass-2 mb-4">Our philosophy</p>
-            <h2 className="display text-4xl lg:text-6xl mb-6">Fewer pieces. Better made.</h2>
-            <p className="text-bone/70 leading-relaxed max-w-md mb-4">
-              We design a tight wardrobe of shirts, trousers and shoes that work together — so getting dressed takes seconds and looks like it took effort.
+            <p className="eyebrow text-brass-2 mb-4 flex items-center gap-2"><Scissors size={14} /> Made to measure · Darzi service</p>
+            <h2 className="display text-4xl lg:text-6xl mb-6">Can&apos;t find your fit? We&apos;ll stitch it.</h2>
+            <p className="text-bone/70 leading-relaxed max-w-md mb-8">
+              Send us your measurements and our in-house tailors will cut and stitch your shirt, trouser or pant to fit you exactly — with your choice of collar, cuffs, pleats and fabric.
             </p>
-            <p className="text-bone/70 leading-relaxed max-w-md mb-10">
-              Every fabric is chosen for how it wears over years, not seasons. Every stitch is checked before it leaves our studio.
-            </p>
+            <ul className="grid sm:grid-cols-2 gap-3 max-w-md mb-10 text-sm text-bone/80">
+              {["Shirts, trousers & pants", "Your fabric or ours", "Ready in 5–10 days", "One free alteration"].map((t) => (
+                <li key={t} className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-brass-2" />{t}</li>
+              ))}
+            </ul>
             <div className="flex flex-wrap gap-3">
-              <Link href="/about" className="btn-bone">Read our story</Link>
-              <Link href="/contact" className="btn-outline-bone">Book a fitting</Link>
+              <Link href="/tailoring" className="btn-brass">Start custom order</Link>
+              <Link href="/tailoring#order" className="btn-outline-bone">Send measurements</Link>
             </div>
           </Reveal>
         </div>
@@ -136,9 +139,8 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
             {lookbook.map((l, idx) => (
               <Reveal key={l.id} delay={idx * 100} className={idx === 2 ? "col-span-2 lg:col-span-1" : ""}>
-                <Link href={l.link} className="group relative block aspect-[3/4] overflow-hidden bg-bone-2 zoom-media">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={l.image} alt={l.label} className="absolute inset-0 h-full w-full object-cover" />
+                <Link href={l.link} className="group relative block aspect-[3/4] overflow-hidden rounded-xl bg-bone-2 zoom-media">
+                  <SafeImg src={l.image} fallback={`/images/mens/lookbook-${(idx % 3) + 1}.jpg`} alt={l.label} className="absolute inset-0 h-full w-full object-cover" />
                   {l.label && (
                     <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink/70 to-transparent">
                       <p className="eyebrow text-bone text-[10px]">{l.label}</p>

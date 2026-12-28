@@ -75,6 +75,8 @@ function LoginForm() {
         <img src="/google.png" alt="" className="h-4 w-4" /> Continue with Google
       </a>
 
+      <p className="text-xs text-stone text-center mt-4">Store admin? Sign in with the admin Gmail using <span className="text-ink font-medium">Continue with Google</span>.</p>
+
       <p className="text-sm text-stone text-center mt-8">
         New here? <Link href={`/signup${safeRedirect ? `?redirect=${encodeURIComponent(safeRedirect)}` : ""}`} className="text-ink link-underline">Create an account</Link>
       </p>
