@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
-import { generateToken, authCookieOptions, isAdminEmail } from "@/lib/auth";
+import { generateToken, authCookieOptions, isAdminEmail, checkAdminPassword } from "@/lib/auth";
 import { enforceRateLimit, LIMITS } from "@/lib/rate-limit";
 import { normalizeEmail, isEmail } from "@/lib/validate";
 
@@ -26,12 +26,22 @@ export async function POST(req: NextRequest) {
     const perEmail = enforceRateLimit(req, "login-email", LIMITS.loginPerEmail, normalizedEmail);
     if (perEmail) return perEmail;
 
-    // The admin account can only open the panel through Google sign-in.
+    // Admins (ADMIN_EMAIL list) sign in with the shared ADMIN_PASSWORD from .env.
     if (isAdminEmail(normalizedEmail)) {
-      return NextResponse.json(
-        { error: "The admin account signs in with Google only. Please use “Continue with Google”." },
-        { status: 403 }
-      );
+      if (!checkAdminPassword(password)) return INVALID();
+      const admin = await prisma.user.upsert({
+        where: { email: normalizedEmail },
+        update: { role: "ADMIN" },
+        create: { email: normalizedEmail, name: "Administrator", role: "ADMIN", provider: "credentials" },
+      });
+      const token = generateToken({ id: admin.id, email: admin.email, role: "ADMIN", via: "password" });
+      const res = NextResponse.json({
+        message: "Login successful",
+        redirect: "/dashboard",
+        user: { id: admin.id, email: admin.email, name: admin.name, role: "ADMIN" },
+      });
+      res.cookies.set("token", token, authCookieOptions);
+      return res;
     }
 
     const user = await prisma.user.findUnique({ where: { email: normalizedEmail } });

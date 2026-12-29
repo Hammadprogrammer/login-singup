@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin, Truck, RotateCcw, ShieldCheck } from "lucide-react";
 import { SITE, CATEGORIES } from "@/lib/site";
+import { formatPrice } from "@/lib/format";
 
 export default function Footer() {
   return (
@@ -9,11 +10,11 @@ export default function Footer() {
       <div className="border-b border-bone/10">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-10 py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <p className="eyebrow text-brass-2 mb-2">Darzi service</p>
-            <p className="display text-3xl lg:text-4xl">Can&apos;t find your size? Get it stitched to measure.</p>
+            <p className="eyebrow text-brass-2 mb-2">Need help?</p>
+            <p className="display text-3xl lg:text-4xl">Questions about size or an order? Call or WhatsApp us.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tailoring" className="btn-brass">Custom tailoring</Link>
+            <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-brass">WhatsApp {SITE.phone}</a>
             <Link href="/contact" className="btn-outline-bone">Contact us</Link>
           </div>
         </div>
@@ -24,7 +25,7 @@ export default function Footer() {
           <p className="font-serif text-3xl tracking-[0.28em] font-semibold">{SITE.name}</p>
           <p className="text-sm text-bone/60 leading-relaxed max-w-sm">{SITE.description}</p>
           <ul className="space-y-2 text-xs text-bone/60">
-            <li className="flex items-center gap-2"><Truck size={14} className="text-brass-2" /> Free shipping over ${SITE.freeShippingOver}</li>
+            <li className="flex items-center gap-2"><Truck size={14} className="text-brass-2" /> Free delivery over {formatPrice(SITE.freeShippingOver)}</li>
             <li className="flex items-center gap-2"><RotateCcw size={14} className="text-brass-2" /> 14-day easy returns</li>
             <li className="flex items-center gap-2"><ShieldCheck size={14} className="text-brass-2" /> Secure checkout</li>
           </ul>
@@ -37,7 +38,6 @@ export default function Footer() {
               <li key={c.slug}><Link href={`/${c.slug}`} className="hover:text-brass-2 transition-colors">{c.name}</Link></li>
             ))}
             <li><Link href="/search?q=" className="hover:text-brass-2 transition-colors">All products</Link></li>
-            <li><Link href="/tailoring" className="text-brass-2 hover:text-bone transition-colors">Custom tailoring</Link></li>
           </ul>
         </div>
 
@@ -55,7 +55,6 @@ export default function Footer() {
           <ul className="space-y-3 text-sm text-bone/65">
             <li><Link href="/orders" className="hover:text-brass-2 transition-colors">Order history</Link></li>
             <li><Link href="/cart" className="hover:text-brass-2 transition-colors">Shopping bag</Link></li>
-            <li><Link href="/kyc" className="hover:text-brass-2 transition-colors">Identity verification</Link></li>
           </ul>
         </div>
 
@@ -64,7 +63,7 @@ export default function Footer() {
           <address className="not-italic text-sm text-bone/65 space-y-3 leading-relaxed">
             <p className="flex gap-2"><MapPin size={15} className="text-brass-2 shrink-0 mt-0.5" />{SITE.address}</p>
             <p className="flex gap-2"><Mail size={15} className="text-brass-2 shrink-0 mt-0.5" /><a href={`mailto:${SITE.supportEmail}`} className="hover:text-brass-2 transition-colors break-all">{SITE.supportEmail}</a></p>
-            <p className="flex gap-2"><Phone size={15} className="text-brass-2 shrink-0 mt-0.5" /><a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="hover:text-brass-2 transition-colors">{SITE.phone}</a></p>
+            <p className="flex gap-2"><Phone size={15} className="text-brass-2 shrink-0 mt-0.5" /><a href={`tel:${SITE.phoneTel}`} className="hover:text-brass-2 transition-colors">{SITE.phone}</a></p>
             <p className="text-bone/45 text-xs">Mon–Sat · 10:00–20:00</p>
           </address>
         </div>

@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import { createHash, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -25,28 +26,45 @@ export interface AuthUser {
   id: number;
   email: string;
   role: "USER" | "ADMIN";
-  /** How this session signed in. Admin access requires "google". */
+  /** How this session signed in (Google or email + password). */
   via?: "google" | "password";
 }
 
 /**
- * Single-admin model: exactly ONE account can ever be admin — the Gmail
- * address in ADMIN_EMAIL — and only when it signed in with Google.
- * Any other account is a plain customer, whatever its database row says.
+ * Admin model: the admins are the email addresses listed in ADMIN_EMAIL
+ * (comma-separated, e.g. "a@gmail.com, b@gmail.com"). They sign in either with
+ * Google or with their email + the shared ADMIN_PASSWORD from .env.
+ * Every other account is a plain customer, whatever its database row says.
  */
-export function getAdminEmail(): string | null {
-  const e = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  return e ? e : null;
+export function getAdminEmails(): string[] {
+  return (process.env.ADMIN_EMAIL ?? "")
+    .split(/[,;\s]+/)
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
 }
 
 export function isAdminEmail(email?: string | null): boolean {
-  const admin = getAdminEmail();
-  return !!admin && !!email && email.trim().toLowerCase() === admin;
+  if (!email) return false;
+  return getAdminEmails().includes(email.trim().toLowerCase());
 }
 
-/** True only for the one admin Gmail with a Google-issued session. */
+/** Constant-time check of a password against ADMIN_PASSWORD (never stored in the DB). */
+export function checkAdminPassword(password: string): boolean {
+  const expected = process.env.ADMIN_PASSWORD;
+  if (!expected) return false;
+  const a = createHash("sha256").update(password).digest();
+  const b = createHash("sha256").update(expected).digest();
+  return timingSafeEqual(a, b);
+}
+
+/** True only for an ADMIN_EMAIL address with an admin session. */
 export function isAdminSession(user: AuthUser | null | undefined): boolean {
-  return !!user && user.role === "ADMIN" && user.via === "google" && isAdminEmail(user.email);
+  return (
+    !!user &&
+    user.role === "ADMIN" &&
+    (user.via === "google" || user.via === "password") &&
+    isAdminEmail(user.email)
+  );
 }
 
 export function generateToken(payload: AuthUser) {

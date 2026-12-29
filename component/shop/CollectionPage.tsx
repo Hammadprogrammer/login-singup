@@ -148,7 +148,7 @@ export default function CollectionPage({ category, image, query }: { category?: 
                 {activeCount > 0 ? (
                   <button onClick={clear} className="btn-outline">Clear filters</button>
                 ) : (
-                  <a href="/tailoring" className="btn-ink">Get it stitched to measure</a>
+                  <a href="/search?q=" className="btn-ink">Browse all products</a>
                 )}
               </div>
             ) : (

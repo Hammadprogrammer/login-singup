@@ -54,7 +54,7 @@ export default function DashboardClient({ adminEmail }: { adminEmail: string }) 
 
   useEffect(() => {
     refreshBadges();
-    const t = setInterval(refreshBadges, 60_000);
+    const t = setInterval(refreshBadges, 20_000);
     return () => clearInterval(t);
   }, [tab]);
 
@@ -107,7 +107,7 @@ export default function DashboardClient({ adminEmail }: { adminEmail: string }) 
         <span className="h-9 w-9 rounded-full bg-bone text-ink flex items-center justify-center text-sm font-semibold shrink-0">{initial}</span>
         <div className="min-w-0">
           <p className="text-xs font-medium truncate">{adminEmail}</p>
-          <p className="flex items-center gap-1 text-[10px] text-bone/50"><ShieldCheck size={11} className="text-brass-2" /> Owner · Google sign-in</p>
+          <p className="flex items-center gap-1 text-[10px] text-bone/50"><ShieldCheck size={11} className="text-brass-2" /> Store administrator</p>
         </div>
       </div>
       <div className="grid grid-cols-2 gap-2">

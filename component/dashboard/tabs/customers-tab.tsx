@@ -238,7 +238,7 @@ function AddUser({ onClose, onCreated }: { onClose: () => void; onCreated: () =>
         <Field label="Name"><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="field-box" /></Field>
         <Field label="Email"><input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="field-box" /></Field>
         <Field label="Temporary password" hint="At least 8 characters. Ask them to change it after first sign-in."><input required minLength={8} type="text" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="field-box font-mono" /></Field>
-        <p className="text-xs text-stone">New accounts are always customers. The store has a single admin, who signs in with the admin Gmail.</p>
+        <p className="text-xs text-stone">New accounts are always customers. Admins are set in the server .env (ADMIN_EMAIL).</p>
         {error && <p className="text-sm text-oxblood">{error}</p>}
         <div className="flex gap-3 justify-end">
           <button type="button" onClick={onClose} className="btn-outline py-2.5 px-5 text-[10px]">Cancel</button>

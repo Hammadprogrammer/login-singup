@@ -1,5 +1,6 @@
 "use client";
 
+import FitImg from "@/component/ui/FitImg";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -106,9 +107,9 @@ export default function CartPage() {
               const short = i.product.stock < i.quantity;
               return (
                 <li key={i.id} className={`py-7 flex gap-5 sm:gap-8 ${busy === i.id ? "opacity-60" : ""}`}>
-                  <Link href={`/product/${i.product.id}`} className="w-24 sm:w-32 aspect-[3/4] bg-bone-2 overflow-hidden shrink-0">
+                  <Link href={`/product/${i.product.id}`} className="relative w-24 sm:w-32 aspect-[3/4] bg-bone-2 overflow-hidden shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={i.product.imageUrls[0]} alt={i.product.name} className="h-full w-full object-cover" />
+                    <FitImg src={i.product.imageUrls[0]} alt={i.product.name} />
                   </Link>
                   <div className="flex-1 flex flex-col justify-between min-w-0">
                     <div className="flex justify-between gap-4">

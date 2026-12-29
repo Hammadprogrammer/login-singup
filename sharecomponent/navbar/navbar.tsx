@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ShoppingBag, Menu, X, User, ChevronRight, LogOut, Package, ShieldCheck, LayoutDashboard, Search, Scissors } from "lucide-react";
+import { ShoppingBag, Menu, X, User, ChevronRight, LogOut, Package, LayoutDashboard, Search } from "lucide-react";
 import { SITE, CATEGORIES } from "@/lib/site";
+import { formatPrice } from "@/lib/format";
 import { useSession } from "@/lib/use-session";
 
 const NAV = [
   ...CATEGORIES.map((c) => ({ label: c.name, href: `/${c.slug}`, highlight: false })),
-  { label: "Tailoring", href: "/tailoring", highlight: true },
 ];
 
 function initials(name?: string | null, email?: string | null) {
@@ -79,7 +79,7 @@ export default function Navbar() {
       {/* Announcement */}
       <div className={`hidden lg:flex h-8 items-center justify-center text-[11px] tracking-[0.18em] uppercase transition-colors ${transparent ? "bg-black/30 text-bone/80" : "bg-ink text-bone/80"}`}>
         <span className="text-brass-2 mr-2">●</span>
-        Free shipping on orders over {SITE.currency === "USD" ? "$" : ""}{SITE.freeShippingOver} · 14-day returns · Cash on delivery
+        Free delivery on orders over {formatPrice(SITE.freeShippingOver)} · Cash on delivery · Call {SITE.phone}
       </div>
 
       <div className={`mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 ${tone}`}>
@@ -105,11 +105,7 @@ export default function Navbar() {
                       href={n.href}
                       className={`relative py-2 text-[13px] font-medium tracking-wide transition-opacity ${active ? "opacity-100" : "opacity-75 hover:opacity-100"}`}
                     >
-                      {n.highlight ? (
-                        <span className="inline-flex items-center gap-1.5"><Scissors size={13} className="text-brass" />{n.label}</span>
-                      ) : (
-                        n.label
-                      )}
+                      {n.label}
                       <span className={`absolute left-0 -bottom-0.5 h-[2px] w-full bg-brass transition-transform duration-300 origin-left ${active ? "scale-x-100" : "scale-x-0"}`} />
                     </Link>
                   </li>
@@ -157,7 +153,6 @@ export default function Navbar() {
                       <li><Link href="/dashboard" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-bone font-medium"><LayoutDashboard size={16} className="text-brass" /> Admin panel</Link></li>
                     )}
                     <li><Link href="/orders" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-bone"><Package size={16} /> Order history</Link></li>
-                    <li><Link href="/kyc" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-bone"><ShieldCheck size={16} /> Identity verification</Link></li>
                     <li><button onClick={handleLogout} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-bone text-left"><LogOut size={16} /> Sign out</button></li>
                   </ul>
                 </div>
@@ -199,14 +194,13 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <Link href="/tailoring" className="mt-6 flex items-center gap-3 rounded-xl bg-ink text-bone p-4">
-              <Scissors size={18} className="text-brass-2" />
+            <a href={`tel:${SITE.phoneTel}`} className="mt-6 flex items-center gap-3 rounded-xl bg-ink text-bone p-4">
               <span className="flex-1">
-                <span className="block text-sm font-semibold">Custom tailoring</span>
-                <span className="block text-xs text-bone/60">Darzi service — stitched to your size</span>
+                <span className="block text-sm font-semibold">Call / WhatsApp</span>
+                <span className="block text-xs text-bone/60">{SITE.phone}</span>
               </span>
               <ChevronRight size={16} className="text-bone/50" />
-            </Link>
+            </a>
             <p className="eyebrow text-brass mt-8 mb-4">Company</p>
             <ul className="space-y-3 text-sm">
               <li><Link href="/about" className="block py-1">About us</Link></li>
@@ -226,7 +220,6 @@ export default function Navbar() {
                 </div>
                 {user.role === "ADMIN" && <Link href="/dashboard" className="btn-outline w-full">Admin panel</Link>}
                 <Link href="/orders" className="btn-ink w-full">Order history</Link>
-                <Link href="/kyc" className="btn-outline w-full">Identity verification</Link>
                 <button onClick={handleLogout} className="btn-ghost w-full justify-center">Sign out</button>
               </>
             ) : (

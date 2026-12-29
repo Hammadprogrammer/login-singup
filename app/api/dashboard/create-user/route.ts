@@ -7,7 +7,7 @@ import { cleanText, normalizeEmail, isEmail, isStrongEnoughPassword } from "@/li
 /**
  * POST /api/dashboard/create-user — admin-only.
  * Body: { name, email, password } — always creates a customer (USER).
- * There is exactly one admin (ADMIN_EMAIL via Google); it cannot be created here.
+ * Admins come only from the ADMIN_EMAIL list in .env; they cannot be created here.
  */
 export async function POST(req: NextRequest) {
   if (!requireAdmin(req)) return FORBIDDEN();

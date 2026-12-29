@@ -147,7 +147,7 @@ export default function ProductsTab() {
                       <div className="flex items-center gap-3">
                         <div className="h-14 w-11 bg-bone-2 overflow-hidden shrink-0">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          {p.imageUrls[0] && <img src={p.imageUrls[0]} alt="" className="h-full w-full object-cover" />}
+                          {p.imageUrls[0] && <img src={p.imageUrls[0]} alt="" className="h-full w-full object-contain" />}
                         </div>
                         <div className="min-w-0">
                           <p className="font-medium truncate max-w-[240px]">{p.name}</p>
@@ -335,14 +335,14 @@ function ProductForm({ initial, onClose, onSaved }: { initial: typeof EMPTY_FORM
             {form.imageUrls.map((u) => (
               <div key={u} className="relative aspect-[3/4] bg-bone-2 overflow-hidden group">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={u} alt="" className="h-full w-full object-cover" />
+                <img src={u} alt="" className="h-full w-full object-contain" />
                 <button type="button" onClick={() => setForm({ ...form, imageUrls: form.imageUrls.filter((x) => x !== u) })} className="absolute top-1 right-1 bg-ink/80 text-bone p-1 opacity-0 group-hover:opacity-100"><X size={12} /></button>
               </div>
             ))}
             {previews.map((u, i) => (
               <div key={u} className="relative aspect-[3/4] bg-bone-2 overflow-hidden group ring-1 ring-brass">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={u} alt="" className="h-full w-full object-cover" />
+                <img src={u} alt="" className="h-full w-full object-contain" />
                 <button type="button" onClick={() => setFiles(files.filter((_, j) => j !== i))} className="absolute top-1 right-1 bg-ink/80 text-bone p-1 opacity-0 group-hover:opacity-100"><X size={12} /></button>
               </div>
             ))}

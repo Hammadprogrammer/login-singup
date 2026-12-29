@@ -87,7 +87,7 @@ export async function sendOrderConfirmation(o: OrderEmailData) {
 }
 
 export async function sendAdminNewOrderAlert(o: OrderEmailData) {
-  const to = process.env.ADMIN_EMAIL;
+  const to = adminInbox();
   if (!to) return;
   await safeSend({
     to,
@@ -118,7 +118,7 @@ export async function sendOrderStatusUpdate(o: { id: string; email: string; full
 }
 
 export async function sendContactNotification(m: { name: string; email: string; subject?: string | null; message: string }) {
-  const to = process.env.ADMIN_EMAIL;
+  const to = adminInbox();
   if (!to) return;
   await safeSend({
     to,
@@ -129,4 +129,9 @@ export async function sendContactNotification(m: { name: string; email: string; 
       `<p><strong>${escapeHtml(m.name)}</strong> · ${escapeHtml(m.email)}</p><p style="white-space:pre-wrap">${escapeHtml(m.message)}</p>`
     ),
   });
+}
+
+/** All admin addresses from ADMIN_EMAIL (comma-separated), joined for one email. */
+function adminInbox(): string {
+  return (process.env.ADMIN_EMAIL ?? "").split(/[,;\s]+/).map((e) => e.trim()).filter(Boolean).join(", ");
 }

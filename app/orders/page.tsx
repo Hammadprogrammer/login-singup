@@ -1,5 +1,6 @@
 "use client";
 
+import FitImg from "@/component/ui/FitImg";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -82,9 +83,9 @@ export default function OrdersPage() {
                 <button onClick={() => setOpen(isOpen ? null : o.id)} className="w-full flex flex-wrap items-center gap-x-6 gap-y-3 p-5 lg:p-6 text-left">
                   <div className="flex -space-x-3">
                     {o.items.slice(0, 3).map((it) => (
-                      <div key={it.id} className="h-14 w-11 bg-bone-2 border-2 border-white overflow-hidden">
+                      <div key={it.id} className="relative h-14 w-11 bg-bone-2 border-2 border-white overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {it.imageUrl && <img src={it.imageUrl} alt="" className="h-full w-full object-cover" />}
+                        {it.imageUrl && <FitImg src={it.imageUrl} alt="" />}
                       </div>
                     ))}
                   </div>
@@ -117,9 +118,9 @@ export default function OrdersPage() {
                       <ul className="divide-y divide-bone-3">
                         {o.items.map((it) => (
                           <li key={it.id} className="py-3 flex items-center gap-4">
-                            <div className="h-16 w-12 bg-bone-2 overflow-hidden shrink-0">
+                            <div className="relative h-16 w-12 bg-bone-2 overflow-hidden shrink-0">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              {it.imageUrl && <img src={it.imageUrl} alt="" className="h-full w-full object-cover" />}
+                              {it.imageUrl && <FitImg src={it.imageUrl} alt="" />}
                             </div>
                             <div className="flex-1 min-w-0">
                               {it.productId ? <Link href={`/product/${it.productId}`} className="text-sm font-medium hover:text-brass truncate block">{it.name}</Link> : <p className="text-sm font-medium truncate">{it.name}</p>}

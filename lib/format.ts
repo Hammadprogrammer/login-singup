@@ -3,7 +3,8 @@ import { SITE } from "./site";
 const fmt = new Intl.NumberFormat(SITE.locale, {
   style: "currency",
   currency: SITE.currency,
-  maximumFractionDigits: 2,
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
 });
 
 export function formatPrice(amount: number) {

@@ -62,7 +62,11 @@ function validDocNumber(type: KycDocumentType, num: string) {
  *   documentFront (file), documentBack (file), faceImage (file)
  * Files are uploaded server-side to Cloudinary as *authenticated* assets.
  */
+/** KYC is hidden from the storefront; flip to true to accept submissions again. */
+const KYC_ENABLED = false;
+
 export async function POST(req: NextRequest) {
+  if (!KYC_ENABLED) return NextResponse.json({ error: "Not available" }, { status: 404 });
   try {
     const user = requireUser(req);
     if (!user) return UNAUTHORIZED();

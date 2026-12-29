@@ -152,14 +152,14 @@ export default function HomeContentTab() {
             {keep.map((u) => (
               <div key={u} className="relative aspect-video bg-bone-2 overflow-hidden group">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={u} alt="" className="h-full w-full object-cover" />
+                <img src={u} alt="" className="h-full w-full object-contain" />
                 <button onClick={() => setKeep(keep.filter((x) => x !== u))} className="absolute top-1 right-1 bg-ink/80 text-bone p-1 opacity-0 group-hover:opacity-100"><X size={12} /></button>
               </div>
             ))}
             {heroPreviews.map((u, i) => (
               <div key={u} className="relative aspect-video bg-bone-2 overflow-hidden group ring-1 ring-brass">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={u} alt="" className="h-full w-full object-cover" />
+                <img src={u} alt="" className="h-full w-full object-contain" />
                 <button onClick={() => setNewHero(newHero.filter((_, j) => j !== i))} className="absolute top-1 right-1 bg-ink/80 text-bone p-1 opacity-0 group-hover:opacity-100"><X size={12} /></button>
               </div>
             ))}
@@ -179,7 +179,7 @@ export default function HomeContentTab() {
                 <div className={`relative aspect-[4/5] bg-bone-2 overflow-hidden ${pendingIdx >= 0 ? "ring-1 ring-brass" : ""}`}>
                   {src ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={src} alt={c.name} className="h-full w-full object-cover" />
+                    <img src={src} alt={c.name} className="h-full w-full object-contain" />
                   ) : (
                     <Empty hint="No image" className="absolute inset-0 border-0" />
                   )}
@@ -209,7 +209,7 @@ export default function HomeContentTab() {
             <div className={`relative aspect-[4/5] bg-bone-2 overflow-hidden ${editorialFile ? "ring-1 ring-brass" : ""}`}>
               {editorialPreview || home.editorial ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={editorialPreview || home.editorial!} alt="" className="h-full w-full object-cover" />
+                <img src={editorialPreview || home.editorial!} alt="" className="h-full w-full object-contain" />
               ) : (
                 <Empty hint="No image" className="absolute inset-0 border-0" />
               )}
@@ -243,7 +243,7 @@ export default function HomeContentTab() {
               <div key={t.id} className="space-y-2">
                 <div className="relative aspect-[3/4] bg-bone-2 overflow-hidden group">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={t.image} alt="" className="h-full w-full object-cover" />
+                  <img src={t.image} alt="" className="h-full w-full object-contain" />
                   <button onClick={() => setKeepTiles(keepTiles.filter((id) => id !== t.id))} className="absolute top-1 right-1 bg-ink/80 text-bone p-1 opacity-0 group-hover:opacity-100"><X size={12} /></button>
                 </div>
                 <input className="field py-2 text-xs" placeholder="Caption" value={tileText[t.id]?.label ?? ""} onChange={(e) => setTileText({ ...tileText, [t.id]: { ...tileText[t.id], label: e.target.value } })} />
@@ -255,7 +255,7 @@ export default function HomeContentTab() {
                 <div className="relative aspect-[3/4] bg-bone-2 overflow-hidden group ring-1 ring-brass">
                   {tilePreviews[i] && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={tilePreviews[i]} alt="" className="h-full w-full object-cover" />
+                    <img src={tilePreviews[i]} alt="" className="h-full w-full object-contain" />
                   )}
                   <button onClick={() => setNewTiles(newTiles.filter((_, j) => j !== i))} className="absolute top-1 right-1 bg-ink/80 text-bone p-1 opacity-0 group-hover:opacity-100"><X size={12} /></button>
                 </div>

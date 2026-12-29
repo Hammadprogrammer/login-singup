@@ -1,22 +1,22 @@
 "use client";
 
+import FitImg from "@/component/ui/FitImg";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import SafeImg from "@/component/ui/SafeImg";
 
 const SLIDES = [
-  { eyebrow: "New season · Shirts", title: "Shirts that fit properly.", copy: "Formal, casual, linen and oxford shirts — cut clean on the shoulder and built to last.", cta: { label: "Shop shirts", href: "/shirts" } },
-  { eyebrow: "Everyday essentials", title: "Tees, pants & trousers.", copy: "Heavyweight T-shirts, polos, jeans and pressed trousers — the pieces you wear every day.", cta: { label: "Shop T-shirts", href: "/t-shirts" } },
-  { eyebrow: "Made to measure · Darzi", title: "Stitched to your size.", copy: "Send your measurements and our in-house tailors will stitch your shirt or trouser to fit you perfectly.", cta: { label: "Book tailoring", href: "/tailoring" } },
+  { eyebrow: "New season · Shirts", title: "Shirts that fit properly.", copy: "Formal, casual, linen and oxford shirts — cut clean on the shoulder and built to last.", cta: { label: "Shop shirts", href: "/shirts" }, local: "/images/mens/hero-1.jpg" },
+  { eyebrow: "Everyday essentials", title: "Tees, polos & pants.", copy: "Soft T-shirts, knit polos and easy chinos — the pieces you wear every day.", cta: { label: "Shop T-shirts", href: "/t-shirts" }, local: "/images/mens/lookbook-3.jpg" },
+  { eyebrow: "Office & occasion", title: "Trousers, pressed and sharp.", copy: "Tailored dress trousers and chinos for the office, weddings and weekends.", cta: { label: "Shop trousers", href: "/trousers" }, local: "/images/mens/hero-2.jpg" },
 ];
 
 export default function Hero({ images }: { images: string[] }) {
   const [i, setI] = useState(0);
   const slides = SLIDES.map((s, idx) => ({
     ...s,
-    fallback: `/images/mens/hero-${(idx % 3) + 1}.jpg`,
-    image: images.length ? images[idx % images.length] : `/images/mens/hero-${(idx % 3) + 1}.jpg`,
+    fallback: s.local,
+    image: images.length ? images[idx % images.length] : s.local,
   }));
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function Hero({ images }: { images: string[] }) {
     <section className="relative h-[min(92svh,920px)] min-h-[560px] w-full overflow-hidden bg-ink text-bone">
       {slides.map((s, idx) => (
         <div key={idx} className={`absolute inset-0 transition-opacity duration-[1400ms] ${idx === i ? "opacity-100" : "opacity-0"}`} aria-hidden={idx !== i}>
-          <SafeImg src={s.image} fallback={s.fallback} className={`h-full w-full object-cover object-top ${idx === i ? "animate-ken-burns" : ""}`} />
+          <FitImg src={s.image} fallback={s.fallback} loading="eager" imgClassName={idx === i ? "animate-ken-burns" : ""} />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/30" />
           <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-transparent to-transparent" />
         </div>
@@ -41,11 +41,7 @@ export default function Hero({ images }: { images: string[] }) {
           <p className="text-bone/75 text-base lg:text-lg max-w-lg leading-relaxed animate-fade-up delay-200">{slides[i].copy}</p>
           <div className="flex flex-wrap gap-3 pt-2 animate-fade-up delay-300">
             <Link href={slides[i].cta.href} className="btn-bone">{slides[i].cta.label}</Link>
-            {slides[i].cta.href === "/tailoring" ? (
-                <Link href="/shirts" className="btn-outline-bone">Shop ready-made</Link>
-              ) : (
-                <Link href="/tailoring" className="btn-outline-bone">Custom tailoring</Link>
-              )}
+            <Link href="/search?q=" className="btn-outline-bone">View all products</Link>
           </div>
         </div>
 

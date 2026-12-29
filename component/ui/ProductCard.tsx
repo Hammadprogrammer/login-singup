@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FitImg from "@/component/ui/FitImg";
 import { formatPrice } from "@/lib/format";
 
 export interface ProductSummary {
@@ -27,22 +28,21 @@ export default function ProductCard({ product, priority = false }: { product: Pr
       <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-bone-2 zoom-media">
         {primary ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <FitImg
             src={primary}
             alt={product.name}
             loading={priority ? "eager" : "lazy"}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${secondary ? "group-hover:opacity-0" : ""}`}
+            className={`transition-opacity duration-700 ${secondary ? "group-hover:opacity-0" : ""}`}
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-stone text-xs uppercase tracking-widest">No image</div>
         )}
         {secondary && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <FitImg
             src={secondary}
             alt=""
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+            className="opacity-0 transition-opacity duration-700 group-hover:opacity-100"
           />
         )}
 

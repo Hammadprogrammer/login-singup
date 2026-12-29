@@ -40,8 +40,8 @@ export default function OrdersTab() {
     return () => clearTimeout(t);
   }, [q]);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     const p = new URLSearchParams({ page: String(page), pageSize: "25" });
     if (filter !== "ALL") p.set("status", filter);
     if (debounced) p.set("q", debounced);
@@ -58,6 +58,9 @@ export default function OrdersTab() {
 
   useEffect(() => {
     load();
+    // New orders appear without a page reload.
+    const t = setInterval(() => load(true), 20_000);
+    return () => clearInterval(t);
   }, [load]);
 
   useEffect(() => setPage(1), [filter, debounced, payment, from, to]);
@@ -84,7 +87,7 @@ export default function OrdersTab() {
       <PageHeader
         title="Orders"
         subtitle="Every order placed by customers, straight from the database."
-        action={<button onClick={load} className="btn-outline py-2 px-4 text-[10px]"><RefreshCcw size={13} className={loading ? "animate-spin" : ""} /> Refresh</button>}
+        action={<button onClick={() => load()} className="btn-outline py-2 px-4 text-[10px]"><RefreshCcw size={13} className={loading ? "animate-spin" : ""} /> Refresh</button>}
       />
 
       {stats && (
@@ -147,7 +150,7 @@ export default function OrdersTab() {
                           {o.items.slice(0, 3).map((it) => (
                             <div key={it.id} className="h-9 w-7 bg-bone-2 border border-white overflow-hidden">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              {it.imageUrl && <img src={it.imageUrl} alt="" className="h-full w-full object-cover" />}
+                              {it.imageUrl && <img src={it.imageUrl} alt="" className="h-full w-full object-contain" />}
                             </div>
                           ))}
                         </div>
@@ -212,7 +215,7 @@ function OrderDetail({ order: o, onClose, onStatus, busy }: { order: Order; onCl
                       <div className="flex items-center gap-3">
                         <div className="h-14 w-11 bg-bone-2 overflow-hidden shrink-0">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          {it.imageUrl && <img src={it.imageUrl} alt="" className="h-full w-full object-cover" />}
+                          {it.imageUrl && <img src={it.imageUrl} alt="" className="h-full w-full object-contain" />}
                         </div>
                         <div><p className="font-medium">{it.name}</p>{!it.productId && <p className="text-[10px] text-stone">Product since removed</p>}</div>
                       </div>

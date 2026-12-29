@@ -41,7 +41,7 @@ export default function ContactPage() {
         <Reveal className="lg:col-span-4 space-y-8">
           {[
             { icon: Mail, label: "Email", value: SITE.supportEmail, href: `mailto:${SITE.supportEmail}` },
-            { icon: Phone, label: "Phone / WhatsApp", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
+            { icon: Phone, label: "Phone / WhatsApp", value: SITE.phone, href: `tel:${SITE.phoneTel}` },
             { icon: MapPin, label: "Studio", value: SITE.address },
             { icon: Clock, label: "Hours", value: "Mon–Sat · 10:00–20:00" },
           ].map((c) => (

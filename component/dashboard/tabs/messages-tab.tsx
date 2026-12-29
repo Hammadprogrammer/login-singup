@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mail, MailOpen, Trash2, Reply, Scissors } from "lucide-react";
+import { Mail, MailOpen, Trash2, Reply } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import { toast } from "@/component/ui/Toast";
 import { PageHeader, Spinner, Empty, Tabs } from "../ui";
 
-const isTailoring = (m: { subject: string | null }) => !!m.subject?.startsWith("Tailoring request");
-type Filter = "all" | "tailoring" | "general";
+type Filter = "all" | "unread";
 
 interface Msg { id: number; name: string; email: string; subject: string | null; message: string; isRead: boolean; createdAt: string }
 
@@ -18,7 +17,16 @@ export default function MessagesTab() {
   const [filter, setFilter] = useState<Filter>("all");
 
   useEffect(() => {
-    fetch("/api/contact", { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).then(setMsgs).finally(() => setLoading(false));
+    // Contact form messages appear without a page reload.
+    const load = () =>
+      fetch("/api/contact", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (Array.isArray(d)) setMsgs(d); })
+        .catch(() => {})
+        .finally(() => setLoading(false));
+    load();
+    const t = setInterval(load, 20_000);
+    return () => clearInterval(t);
   }, []);
 
   const markRead = async (m: Msg) => {
@@ -38,25 +46,23 @@ export default function MessagesTab() {
   };
 
   const unread = msgs.filter((m) => !m.isRead).length;
-  const tailoringCount = msgs.filter(isTailoring).length;
-  const shown = msgs.filter((m) => filter === "all" || (filter === "tailoring") === isTailoring(m));
+  const shown = msgs.filter((m) => filter === "all" || !m.isRead);
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Messages" subtitle={`Contact & tailoring requests · ${unread} unread`} />
+      <PageHeader title="Messages" subtitle={`Contact form messages · ${unread} unread`} />
       <Tabs<Filter>
         value={filter}
         onChange={setFilter}
         items={[
           { key: "all", label: "All", count: msgs.length },
-          { key: "tailoring", label: "Tailoring", count: tailoringCount },
-          { key: "general", label: "General", count: msgs.length - tailoringCount },
+          { key: "unread", label: "Unread", count: unread },
         ]}
       />
       {loading ? (
         <Spinner />
       ) : shown.length === 0 ? (
-        <Empty title="Inbox empty" text="Messages from the contact and tailoring pages will appear here." />
+        <Empty title="Inbox empty" text="Messages from the contact page will appear here." />
       ) : (
         <ul className="card divide-y divide-bone-3">
           {shown.map((m) => (
@@ -69,7 +75,6 @@ export default function MessagesTab() {
                     <span className="text-[11px] text-stone">{formatDate(m.createdAt, true)}</span>
                   </div>
                   <p className="text-sm truncate flex items-center gap-2">
-                    {isTailoring(m) && <span className="inline-flex items-center gap-1 rounded-full bg-brass/15 text-ink px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"><Scissors size={10} /> Tailoring</span>}
                     {m.subject || <span className="text-stone">(no subject)</span>}
                   </p>
                   {open !== m.id && <p className="text-xs text-stone truncate">{m.message}</p>}

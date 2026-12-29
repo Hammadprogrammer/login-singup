@@ -1,5 +1,6 @@
 "use client";
 
+import FitImg from "@/component/ui/FitImg";
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -144,7 +145,7 @@ function ReviewsContent() {
                       <Link href={`/product/${r.product.id}`} className="flex items-center gap-2 text-xs hover:text-brass">
                         {r.product.imageUrls[0] && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={r.product.imageUrls[0]} alt="" className="h-8 w-6 object-cover" />
+                          <span className="relative block h-8 w-6 shrink-0 overflow-hidden rounded-sm"><FitImg src={r.product.imageUrls[0]} alt="" /></span>
                         )}
                         <span className="truncate max-w-[160px]">{r.product.name}</span>
                       </Link>

@@ -9,7 +9,7 @@ Catalogue: **Shirts · Trousers · Shoes**. Payments: cash on delivery / bank tr
 ```bash
 npm install                 # also runs prisma generate
 npx prisma db push          # sync schema to your database (additive)
-npm run create-admin        # creates the ADMIN user from ADMIN_EMAIL / ADMIN_PASSWORD
+npm run create-admin        # marks the ADMIN_EMAIL addresses (comma-separated) as admins
 npm run seed-store          # uploads site imagery to Cloudinary (mens_store/site) + home content
 npm run dev                 # http://localhost:3000
 ```

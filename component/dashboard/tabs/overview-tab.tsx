@@ -159,7 +159,7 @@ export default function OverviewTab({ onNavigate }: { onNavigate: (t: TabKey) =>
                 <li key={p.id} className="flex items-center gap-3">
                   <div className="h-12 w-9 bg-bone-2 overflow-hidden shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {p.imageUrls[0] && <img src={p.imageUrls[0]} alt="" className="h-full w-full object-cover" />}
+                    {p.imageUrls[0] && <img src={p.imageUrls[0]} alt="" className="h-full w-full object-contain" />}
                   </div>
                   <div className="flex-1 min-w-0"><p className="text-sm truncate">{p.name}</p><p className="text-[11px] text-stone">{p.categories[0]}</p></div>
                   <span className="text-xs font-semibold text-oxblood">{p.stock} left</span>

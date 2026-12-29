@@ -1,5 +1,6 @@
 "use client";
 
+import FitImg from "@/component/ui/FitImg";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -114,14 +115,14 @@ export default function ProductDetail({ product, sizeLabel, reviews }: { product
             {product.imageUrls.map((u, i) => (
               <button key={u} onClick={() => setActive(i)} className={`relative aspect-[3/4] w-16 md:w-full shrink-0 overflow-hidden transition-all ${active === i ? "ring-1 ring-ink ring-offset-2 ring-offset-bone" : "opacity-60 hover:opacity-100"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={u} alt="" className="h-full w-full object-cover" />
+                <FitImg src={u} alt="" />
               </button>
             ))}
           </div>
           <div className="relative flex-1 aspect-[3/4] overflow-hidden bg-bone-2">
             {product.imageUrls.map((u, i) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={u} src={u} alt={product.name} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${active === i ? "opacity-100" : "opacity-0"}`} />
+              <FitImg key={u} src={u} alt={product.name} loading="eager" className={`transition-opacity duration-700 ${active === i ? "opacity-100" : "opacity-0"}`} />
             ))}
             {soldOut && <span className="absolute top-4 left-4 bg-ink text-bone eyebrow text-[10px] px-3 py-1.5">Sold out</span>}
           </div>

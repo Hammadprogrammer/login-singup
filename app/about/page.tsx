@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import FitImg from "@/component/ui/FitImg";
 import Link from "next/link";
 import { Scissors, Leaf, Truck, RotateCcw, ShieldCheck, Ruler } from "lucide-react";
 import Reveal from "@/component/ui/Reveal";
 import { SITE } from "@/lib/site";
+import { formatPrice } from "@/lib/format";
 
 export const metadata: Metadata = { title: "About", description: `The story, craft and promises behind ${SITE.name}.` };
 
@@ -13,7 +15,7 @@ const VALUES = [
 ];
 
 const PROMISES = [
-  { icon: Truck, title: "Delivery", text: `Free shipping on orders over $${SITE.freeShippingOver}. Dispatched within 24 hours, delivered in 3–5 working days across Pakistan.` },
+  { icon: Truck, title: "Delivery", text: `Free delivery on orders over ${formatPrice(SITE.freeShippingOver)}. Dispatched within 24 hours, delivered in 3–5 working days across Pakistan.` },
   { icon: RotateCcw, title: "Returns", text: "14 days to return unworn pieces with tags attached. Exchanges for size are always free." },
   { icon: ShieldCheck, title: "Payment & privacy", text: "Pay cash on delivery or by bank transfer. We never store card details and your documents are encrypted and access-controlled." },
 ];
@@ -29,15 +31,14 @@ export default function AboutPage() {
           <p className="eyebrow text-brass-2 mb-4 animate-fade-up">About {SITE.name}</p>
           <h1 className="display text-5xl lg:text-7xl max-w-3xl animate-fade-up delay-100">A smaller wardrobe, made to a higher standard.</h1>
           <p className="mt-6 max-w-xl text-bone/70 leading-relaxed animate-fade-up delay-200">
-            We started with a simple frustration: good men&apos;s basics were either overpriced or under-made. {SITE.name} exists to close that gap with the essentials — shirts, T-shirts, pants, trousers and shoes — done properly, plus a made-to-measure darzi service for anyone who wants a perfect fit.
+            We started with a simple frustration: good men&apos;s basics were either overpriced or under-made. {SITE.name} exists to close that gap with the essentials — shirts, T-shirts, pants, trousers and shoes — done properly, at fair prices, delivered across Pakistan.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-[1440px] px-6 lg:px-10 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         <Reveal className="relative aspect-[4/5] overflow-hidden bg-bone-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/mens/about-2.jpg" alt="Menswear essentials" className="absolute inset-0 h-full w-full object-cover" />
+          <FitImg src="/images/mens/about-2.jpg" alt="Menswear essentials" />
         </Reveal>
         <Reveal delay={150} className="space-y-6">
           <p className="eyebrow text-brass">Our story</p>

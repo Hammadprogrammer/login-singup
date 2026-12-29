@@ -1,11 +1,12 @@
 "use client";
 
+import FitImg from "@/component/ui/FitImg";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, Loader2, Lock, CheckCircle2, Banknote, Landmark } from "lucide-react";
+import { ChevronLeft, Loader2, Lock, CheckCircle2, Banknote, Landmark, Smartphone } from "lucide-react";
 import { formatPrice, shortId } from "@/lib/format";
-import { PAYMENT_METHODS, shippingFor, type PaymentMethod } from "@/lib/site";
+import { PAYMENT_METHODS, SITE, shippingFor, type PaymentMethod } from "@/lib/site";
 import { notifySessionChange, useSession } from "@/lib/use-session";
 import { toast } from "@/component/ui/Toast";
 
@@ -16,7 +17,7 @@ interface CartItem {
   product: { id: string; name: string; price: number; stock: number; imageUrls: string[] };
 }
 
-const PAYMENT_ICON = { cod: Banknote, bank_transfer: Landmark } as const;
+const PAYMENT_ICON = { cod: Banknote, jazzcash: Smartphone, easypaisa: Smartphone, bank_transfer: Landmark } as const;
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -95,7 +96,11 @@ export default function CheckoutPage() {
         <p className="text-ink-3 leading-relaxed mb-2">
           Order <span className="font-mono text-ink">#{shortId(placed.id)}</span> for <strong>{formatPrice(placed.totalAmount)}</strong> has been placed.
         </p>
-        <p className="text-sm text-stone mb-10">A confirmation has been sent to {placed.email}. {payment === "bank_transfer" ? "Bank details will follow by email." : "Please keep cash ready at delivery."}</p>
+        <p className="text-sm text-stone mb-10">A confirmation has been sent to {placed.email}. {payment === "bank_transfer"
+            ? "Bank details will follow by email / WhatsApp."
+            : payment === "jazzcash" || payment === "easypaisa"
+              ? `Please send ${formatPrice(placed.totalAmount)} to ${payment === "jazzcash" ? "JazzCash" : "Easypaisa"} ${SITE.phone} and WhatsApp the screenshot with order #${shortId(placed.id)}.`
+              : "Please keep cash ready at delivery."}</p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link href="/orders" className="btn-ink">View order history</Link>
           <Link href="/" className="btn-outline">Back to home</Link>
@@ -169,9 +174,9 @@ export default function CheckoutPage() {
             <ul className="space-y-5 max-h-[360px] overflow-y-auto pr-2">
               {items.map((i) => (
                 <li key={i.id} className="flex gap-4">
-                  <div className="w-16 aspect-[3/4] bg-bone-2 shrink-0 overflow-hidden">
+                  <div className="relative w-16 aspect-[3/4] bg-bone-2 shrink-0 overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={i.product.imageUrls[0]} alt="" className="h-full w-full object-cover" />
+                    <FitImg src={i.product.imageUrls[0]} alt="" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium leading-snug truncate">{i.product.name}</p>

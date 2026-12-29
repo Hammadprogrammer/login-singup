@@ -49,17 +49,10 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // Only the ADMIN_EMAIL Gmail becomes admin; every other account is a customer.
+    // Only addresses listed in ADMIN_EMAIL are admins; everyone else is a customer.
     const role = isAdminEmail(email) ? "ADMIN" : "USER";
-    if (role === "ADMIN") {
-      // Keep the DB in step with the single-admin rule: this account is ADMIN,
-      // any leftover admin rows from before are demoted to USER.
-      await prisma.$transaction([
-        prisma.user.update({ where: { id: user.id }, data: { role: "ADMIN" } }),
-        prisma.user.updateMany({ where: { role: { in: ["ADMIN", "SUBADMIN"] }, NOT: { id: user.id } }, data: { role: "USER" } }),
-      ]);
-    } else if (user.role !== "USER") {
-      await prisma.user.update({ where: { id: user.id }, data: { role: "USER" } });
+    if (user.role !== role) {
+      await prisma.user.update({ where: { id: user.id }, data: { role } });
     }
     const token = generateToken({ id: user.id, email: user.email, role, via: "google" });
 
